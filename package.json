@@ -3,15 +3,31 @@
   "displayName": "Translation Lint Helper",
   "description": "Glossary-based terminology checks and quick fixes for translation contributors.",
   "version": "0.0.1",
-  "publisher": "local-dev",
+  "publisher": "sigma7863",
   "license": "MIT",
+  "icon": "media/icon.png",
+  "homepage": "https://github.com/sigma7863/vscode-translation-lint#readme",
+  "bugs": {
+    "url": "https://github.com/sigma7863/vscode-translation-lint/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/sigma7863/vscode-translation-lint.git"
   },
+  "keywords": [
+    "translation",
+    "i18n",
+    "localization",
+    "glossary",
+    "markdown",
+    "po",
+    "linter"
+  ],
   "files": [
     "dist",
+    "media",
     "README.md",
+    "README.ja.md",
     "LICENSE",
     "package.json"
   ],
