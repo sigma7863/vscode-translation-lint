@@ -1,0 +1,14 @@
+{
+  "terms": [
+    {
+      "source": "ログイン",
+      "preferred": "サインイン",
+      "caseSensitive": false
+    },
+    {
+      "source": "デプロイ",
+      "preferred": "デプロイメント",
+      "caseSensitive": false
+    }
+  ]
+}

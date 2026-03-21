@@ -1,0 +1,93 @@
+{
+  "name": "translation-lint-helper",
+  "displayName": "Translation Lint Helper",
+  "description": "Glossary-based terminology checks and quick fixes for translation contributors.",
+  "version": "0.0.1",
+  "publisher": "local-dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sigma7863/vscode-translation-lint.git"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:translationLint.scanWorkspace",
+    "onCommand:translationLint.scanCurrentFile",
+    "onCommand:translationLint.reloadGlossary"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "translationLint.scanWorkspace",
+        "title": "Translation Lint: Scan Workspace"
+      },
+      {
+        "command": "translationLint.scanCurrentFile",
+        "title": "Translation Lint: Scan Current File"
+      },
+      {
+        "command": "translationLint.reloadGlossary",
+        "title": "Translation Lint: Reload Glossary"
+      }
+    ],
+    "configuration": {
+      "title": "Translation Lint",
+      "properties": {
+        "translationLint.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable glossary diagnostics."
+        },
+        "translationLint.includeGlobs": {
+          "type": "array",
+          "default": [
+            "**/*.md",
+            "**/*.po"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Workspace globs to include in scans."
+        },
+        "translationLint.severity": {
+          "type": "string",
+          "enum": [
+            "error",
+            "warning",
+            "information",
+            "hint"
+          ],
+          "default": "warning",
+          "description": "Diagnostic severity level."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "lint": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/vscode": "^1.90.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
